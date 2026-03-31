@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCard Pro | 2026 Digital Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --gold: #c5a059; --dark: #020617; }
+        body { background-color: var(--dark); color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; perspective: 2000px; }
+
+        /* Chop etish sozlamalari */
+        @media print {
+            body * { visibility: hidden; }
+            #cardContainer, #cardContainer * { visibility: visible; }
+            #cardContainer { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(0) !important; width: 600px; }
+            .no-print { display: none !important; }
+        }
+
+        .bg-animate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%); z-index: -1; }
+        
+        .card-container { position: relative; width: 100%; max-width: 600px; height: 350px; transition: transform 0.1s ease; transform-style: preserve-3d; margin: 0 auto; }
+        
+        .card-preview { 
+            width: 100%; height: 100%; background: #050505; border-radius: 20px; 
+            border: 1px solid rgba(197, 160, 89, 0.4); box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            display: flex; flex-direction: column; position: relative; overflow: hidden;
+        }
+
+        .glass-input { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); transition: 0.3s; }
+        .glass-input:focus { border-color: var(--gold); background: rgba(197, 160, 89, 0.05); outline: none; }
+
+        .gold-button { background: linear-gradient(45deg, #8e6713, #c5a059); color: black; font-weight: 900; transition: 0.3s; text-transform: uppercase; }
+        .gold-button:hover { filter: brightness(1.2); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2); }
+
+        .shine { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%); z-index: 10; pointer-events: none; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="bg-animate no-print"></div>
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-12 no-print">
+            <h1 class="text-5xl md:text-6xl font-black italic tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-yellow-700 via-yellow-200 to-yellow-800">
+                ELITE CARD
+            </h1>
+            <p class="text-gray-500 uppercase tracking-[1em] text-[10px] mt-2">Professional Identity System</p>
+        </header>
+
+        <main class="flex flex-col lg:flex-row gap-12 items-start">
+            
+            <div class="lg:w-1/2 sticky top-10 w-full">
+                <div class="card-container" id="cardContainer">
+                    <div class="card-preview" id="mainCard">
+                        <div class="shine" id="shine"></div>
+                        
+                        <div class="p-10 flex flex-col h-full justify-between">
+                            <div class="text-center">
+                                <div class="text-[9px] tracking-[0.5em] text-[#c5a059] mb-6 accent-text">ELITE DESIGN SYSTEM</div>
+                                <h3 id="previewName" class="text-3xl md:text-4xl font-bold tracking-[0.1em] mb-1 uppercase">ISM SHARIF</h3>
+                                <div id="previewJob" class="text-xs font-light text-gray-400 tracking-widest uppercase">LAVOZIM</div>
+                                <div class="mt-8 h-[1px] w-24 bg-[#c5a059] mx-auto accent-line"></div>
+                            </div>
+
+                            <div class="space-y-2 text-[10px] tracking-widest text-gray-400 uppercase">
+                                <div class="flex justify-between border-b border-white/5 pb-1">
+                                    <span>Tel:</span>
+                                    <span id="previewPhone" class="text-white">---</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/5 pb-1">
+                                    <span>TG:</span>
+                                    <span id="previewTG" class="text-white">---</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Email:</span>
+                                    <span id="previewEmail" class="text-white lowercase">---</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-gray-600 text-[10px] mt-8 no-print uppercase tracking-widest">Sichqonchani karta ustiga olib boring</p>
+            </div>
+
+            <div class="lg:w-1/2 w-full no-print">
+                <div class="glass-input p-8 rounded-[32px] border border-white/5">
+                    <form id="renderForm" class="space-y-5">
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Dizayn uslubi</label>
+                            <select id="styleSelect" class="w-full p-4 bg-black/50 border border-white/10 rounded-xl text-white outline-none">
+                                <option value="gold">GOLD VIP EDITION</option>
+                                <option value="platinum">PLATINUM INDUSTRIAL</option>
+                                <option value="carbon">CARBON RED SERIES</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Ism Sharif</label>
+                                <input type="text" id="nameInput" placeholder="Masalan: ALISHER FAYZ" class="w-full p-4 glass-input rounded-xl text-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Lavozim</label>
+                                <input type="text" id="jobInput" placeholder="Masalan: CEO" class="w-full p-4 glass-input rounded-xl text-white">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Telefon</label>
+                                <input type="text" id="phoneInput" placeholder="+998 90 123 45 67" class="w-full p-4 glass-input rounded-xl text-white">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Telegram</label>
+                                <input type="text" id="tgInput" placeholder="@username" class="w-full p-4 glass-input rounded-xl text-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-bold text-gray-500 uppercase mb-2 block">Email</label>
+                            <input type="email" id="emailInput" placeholder="info@company.com" class="w-full p-4 glass-input rounded-xl text-white">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <button type="button" onclick="saveAsImage()" class="p-5 rounded-2xl gold-button text-xs tracking-tighter">
+                                PNG Saqlash
+                            </button>
+                            <button type="button" onclick="window.print()" class="p-5 rounded-2xl border border-[#c5a059] text-[#c5a059] font-bold text-xs uppercase tracking-widest">
+                                Chop Etish
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const container = document.getElementById('cardContainer');
+        const card = document.getElementById('mainCard');
+        const shine = document.getElementById('shine');
+
+        // Input elementlar
+        const inputs = {
+            name: document.getElementById('nameInput'),
+            job: document.getElementById('jobInput'),
+            phone: document.getElementById('phoneInput'),
+            tg: document.getElementById('tgInput'),
+            email: document.getElementById('emailInput')
+        };
+
+        // Preview elementlar
+        const previews = {
+            name: document.getElementById('previewName'),
+            job: document.getElementById('previewJob'),
+            phone: document.getElementById('previewPhone'),
+            tg: document.getElementById('previewTG'),
+            email: document.getElementById('previewEmail')
+        };
+
+        // 3D Effekt
+        document.addEventListener('mousemove', (e) => {
+            let xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+            let yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+            container.style.transform = `rotateY(${xAxis}deg) rotateX(${-yAxis}deg)`;
+            
+            let shineX = (e.pageX / window.innerWidth) * 100;
+            let shineY = (e.pageY / window.innerHeight) * 100;
+            shine.style.background = `linear-gradient(${shineX + shineY}deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%)`;
+        });
+
+        // Real-time yangilash
+        inputs.name.oninput = (e) => previews.name.innerText = e.target.value.toUpperCase() || "ISM SHARIF";
+        inputs.job.oninput = (e) => previews.job.innerText = e.target.value.toUpperCase() || "LAVOZIM";
+        inputs.phone.oninput = (e) => previews.phone.innerText = e.target.value || "---";
+        inputs.tg.oninput = (e) => previews.tg.innerText = e.target.value || "---";
+        inputs.email.oninput = (e) => previews.email.innerText = e.target.value.toLowerCase() || "---";
+
+        // Uslubni o'zgartirish
+        document.getElementById('styleSelect').onchange = (e) => {
+            const accentTexts = document.querySelectorAll('.accent-text');
+            const accentLines = document.querySelectorAll('.accent-line');
+            let color = '#c5a059';
+            let border = 'rgba(197, 160, 89, 0.4)';
+
+            if(e.target.value === 'platinum') {
+                color = '#E5E4E2'; border = 'rgba(229, 228, 226, 0.4)';
+            } else if(e.target.value === 'carbon') {
+                color = '#FF3131'; border = 'rgba(255, 49, 49, 0.4)';
+            }
+
+            card.style.borderColor = border;
+            accentTexts.forEach(el => el.style.color = color);
+            accentLines.forEach(el => el.style.backgroundColor = color);
+        };
+
+        // Rasm qilib saqlash
+        function saveAsImage() {
+            const originalTransform = container.style.transform;
+            container.style.transform = "rotateY(0) rotateX(0)"; // Tekis rasm uchun
+
+            html2canvas(card, {
+                backgroundColor: '#020617',
+                scale: 3, // Yuqori sifat
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `EliteCard_${inputs.name.value || 'Design'}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                container.style.transform = originalTransform;
+            });
+        }
+    </script>
+</body>
+</html>
